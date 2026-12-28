@@ -119,7 +119,7 @@ const err=m=>{$('err').textContent+=m+'. '};
 const poly=(c,a)=>{c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath()};
 const fit=(c,i)=>c.drawImage(i,0,0,800,800*i.height/i.width);
 const pic=src=>{const i=new Image();i.onload=()=>compose();i.onerror=()=>{console.error('Не загрузилась картинка',i.src);err('Не найден файл '+i.src)};i.src=src;return i};
-const salon=pic('./salon.png'),wheelI=pic('./wheel.png');
+const salon=pic('./salon.png.PNG'),wheelI=pic('./wheel.png.PNG');
 function compose(){const c=base.getContext('2d'),r=rim.getContext('2d'),w=wheelI.naturalWidth,solo=w&&Math.abs(w/wheelI.naturalHeight-1)<.12;
  c.clearRect(0,0,800,525);r.clearRect(0,0,800,525);
  if(w&&!solo){c.fillStyle='#0b0c0e';poly(c,[232,180,285,156,340,148,420,148,470,156,522,175,522,422,232,422]);c.fill();
@@ -133,7 +133,7 @@ function compose(){const c=base.getContext('2d'),r=rim.getContext('2d'),w=wheelI
 function drawCab(a){if(Math.abs(a-drawn)<.003)return;drawn=a;cabX.clearRect(0,0,800,430);cabX.drawImage(base,0,0);
  cabX.save();cabX.translate(WX,WY);cabX.rotate(a);cabX.translate(-WX,-WY);cabX.drawImage(rim,0,0);cabX.restore()}
 
-/* машина car.glb */
+/* машина ./bmw.e30.glb */
 const V=(a,b,c)=>new T.Vector3(a,b,c),car=new T.Group(),body=new T.Group();car.add(body);scene.add(car);
 const es=new T.Scene();es.background=new T.Color(0x151b2c);
 [[0x9fc4ff,0,9,0,14,2],[0xff2a80,9,2,0,1,14],[0x18d8ff,-9,2,0,1,14],[0xffb45a,0,3,-9,8,1],[0xffffff,0,6,9,10,1]].forEach(([col,a,b,c,sx,sy])=>{const q=new T.Mesh(new T.PlaneGeometry(sx,sy),new T.MeshBasicMaterial({color:col,side:T.DoubleSide}));q.position.set(a,b,c);q.lookAt(0,0,0);es.add(q)});
@@ -150,7 +150,7 @@ function recolor(){if(paint)pick=='E30'?paint.color.copy(paint0):paint.color.set
 const FLIP=false; /* true, если машина всё же едет задом наперёд */
 const fill=new T.PointLight(0x93a6d8,1.1,10,1.5);fill.position.set(1.5,2.8,3);car.add(fill);
 const loader=new T.GLTFLoader();if(T.DRACOLoader){const d=new T.DRACOLoader();d.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/gltf/');loader.setDRACOLoader(d)}
-loader.load('./bmw_e30.glb',gl=>{const model=gl.scene,wrap=new T.Group();wrap.add(model);
+loader.load('./bmw.e30.glb',gl=>{const model=gl.scene,wrap=new T.Group();wrap.add(model);
  const box=()=>{wrap.updateMatrixWorld(true);return new T.Box3().setFromObject(wrap)},mats=o=>[].concat(o.material);
  const part=n=>{wrap.updateMatrixWorld(true);const b=new T.Box3();wrap.traverse(o=>{if(o.isMesh&&mats(o).some(m=>(m.name||'').toUpperCase().includes(n)))b.expandByObject(o)});return b};
  let b=box();const sz=b.getSize(V());if(sz.x>sz.z)model.rotation.y=Math.PI/2;
@@ -158,7 +158,7 @@ loader.load('./bmw_e30.glb',gl=>{const model=gl.scene,wrap=new T.Group();wrap.ad
  const back=hl.isEmpty()||tl.isEmpty()||hl.getCenter(V()).z>tl.getCenter(V()).z;
  if(back!==FLIP)model.rotation.y+=Math.PI;
  b=box();wrap.scale.setScalar(4.5/(b.max.z-b.min.z));b=box();const mid=b.getCenter(V());wrap.position.set(-mid.x,-b.min.y,-mid.z);
- b=box();console.log('bmw_e30.glb, размер:',b.getSize(V()));
+ b=box();console.log('bmw.e30.glb, размер:',b.getSize(V()));
  hl=part('HEADLIGHT');tl=part('TAILLIGHT');
  const nose=b.min.z,rc=new T.Raycaster(),top=z=>{rc.set(V(0,3,z),V(0,-1,0));const q=rc.intersectObject(wrap,true)[0];return q?q.point.y:.9};
  eyeZ=nose+1.65;eyeY=Math.max(top(eyeZ)+.07,top(nose+.25)+.1);
@@ -173,7 +173,7 @@ loader.load('./bmw_e30.glb',gl=>{const model=gl.scene,wrap=new T.Group();wrap.ad
   q.needsUpdate=true}});
  recolor();$('st').textContent=''},
  e=>{if(e.total)$('st').textContent='Загрузка модели… '+Math.round(e.loaded/e.total*100)+'%'},
- e=>{console.error('Ошибка загрузки ./bmw_e30.glb:',e);$('st').textContent='';err('Модель ./bmw_e30.glb не загрузилась: '+(e&&e.message||'файл не найден'))});
+ e=>{console.error('Ошибка загрузки ./bmw.e30.glb:',e);$('st').textContent='';err('Модель ./bmw.e30.glb не загрузилась: '+(e&&e.message||'файл не найден'))});
 
 /* звук */
 let AC,o1,o2,filt,eg,sq,vol,noise,muted=false,wasGas=false;
