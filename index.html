@@ -1,6 +1,17 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Зимнее ралли</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<style>
+<style>#menu,#set{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;padding:20px;background:rgba(8,10,15,.82);backdrop-filter:blur(8px);transition:.3s}
+#set{z-index:30;justify-content:center;align-items:center}
+.hide{opacity:0;pointer-events:none;visibility:hidden}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tab{width:auto;height:38px;padding:0 14px;border-radius:12px;font-size:14px;border:1px solid #ffffff22;background:#ffffff0a;color:#94a3b8}
+.tab.act{border-color:#10b981;color:#fff;background:#10b98122}
+.logo{font-size:44px;font-weight:900;letter-spacing:.15em;text-align:center;color:#fff}.logo b{color:#10b981}
+.card{background:#0f141c;border:1px solid #ffffff1a;border-radius:18px;padding:18px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#e2e8f0}
+.in{background:#18202c;border:1px solid #ffffff22;border-radius:10px;padding:8px 12px;color:#fff;font:600 14px system-ui;width:100%}
+.btn-g{width:auto;height:44px;padding:0 22px;border-radius:14px;background:#10b981;color:#04120e;font-size:15px;border:none}
+
 html,body{margin:0;height:100%;overflow:hidden;background:#141619;font:600 16px system-ui;color:#ffe3bd;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{display:block}
 #fade{position:fixed;inset:0;background:#141619;transition:opacity 1.8s;pointer-events:none}
